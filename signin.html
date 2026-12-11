@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+  />
+</head>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+<body>
+    <div class="col-9 col-lg-6 col-md-5 mx-auto mt-5 pt-5  shadow px-5">
+        <h2  class="text-center  py-3">sign in</h2>
+        <p id="errormsg" style="display: none;" class="alert alert-danger text-center animate__ animated animate__pulse animate__infinite">input should not be empty</p>
+        <p id="error" style="display: none;" class="alert alert-danger text-center animate__ animated animate__pulse animate__infinite">user already exist</p>
+        <input type="email"  id="email" placeholder="Enter your email" class="form-control form-control-sm shadow-none mb-3">
+        <input type="password"  id="password" placeholder="Enter your password" class="form-control form-control-sm shadow-none mb-3">
+        <button onclick="signin()" id="migrate" class="w-100 btn btn-dark  mt-3 my-3">signin</button>
+    </div>
+</body>
+<script src="signin.js"></script>
+</html>
