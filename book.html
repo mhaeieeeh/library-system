@@ -4,8 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+     <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+  />
 </head>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
 <body>
-    
-</body>
+    <div class="col-9 col-lg-6 col-md-5 mx-auto mt-5 pt-5  shadow px-5">
+
+        <h2 class="text-center  py-3">library system</h2>
+        <p id="errormsg" style="display: none;" class="alert alert-danger text-center animate__ animated animate__pulse animate__infinite">input should not be empty</p>
+        <p id="error" style="display: none;" class="alert alert-danger text-center animate__ animated animate__pulse animate__infinite">Book already exist</p>
+        <input type="text" id="booktitle" placeholder="Enter book title here" class="form-control form-control-sm shadow-none mb-3">
+        <input type="text" id="author" placeholder="Enter author name" class="form-control form-control-sm shadow-none mb-3">
+        <input type="text" id="genre" placeholder="Enter genre here" class="form-control form-control-sm shadow-none mb-3">
+        <input type="text" id="year" placeholder="Enter publication year here" class="form-control form-control-sm shadow-none mb-3">
+        <input type="text" id="status" placeholder="Enter reading or availability here" class="form-control form-control-sm shadow-none mb-3">
+        <button onclick="addbook()"  class="w-100 btn btn-dark  mt-3 my-3">Add book</button>
+        <div id="display"></div>
+    </div>
+    <script src="book.js"></script>
+    </body>
 </html>
