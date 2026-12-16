@@ -1,9 +1,9 @@
-let userinfo = JSON.parse(localStorage.getItem('details'))|| []
+let userinfo = JSON.parse(localStorage.getItem('users'))|| []
 // alert('I AM HERE')
 const signup = () => {
     let firstname = document.getElementById('firstname').value
     let secondname = document.getElementById('secondname').value
-    let email = document.getElementById('email').value
+    let email = document.getElementById('email').value.trim().toLowerCase()
     let password = document.getElementById('password').value
 
     // let confirm=check('Are you sure you wanna del')
@@ -29,8 +29,8 @@ const signup = () => {
             }, 3000);
         } else {
             userinfo.push(users)
-            localStorage.setItem('details',JSON.stringify(userinfo))
-            localStorage.setItem('currentusers',JSON.stringify(users))
+            localStorage.setItem('users',JSON.stringify(userinfo)) 
+            // localStorage.setItem('currentusers',JSON.stringify(users))
             migrate.innerHTML=`<button class="btn-subtle bg-dark border-0 btn-dark w-100 text-white" type="button" disabled>
             <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
             <span role="status">Loading...</span>

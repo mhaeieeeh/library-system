@@ -10,9 +10,9 @@
   />
 </head>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-
+<!-- <link rel="stylesheet" href="style.css"> -->
 <body>
-    <div class="col-9 col-lg-6 col-md-5 mx-auto mt-5 pt-5  shadow px-5">
+    <div class="col-9 col-lg-6 col-md-5 mx-auto mt-5 pt-5  shadow px-5 row g-3">
 
         <h2 class="text-center  py-3">library system</h2>
         <h2 id="welcome"></h2>
@@ -21,9 +21,10 @@
         <input type="text" id="booktitle" placeholder="Enter book title here" class="form-control form-control-sm shadow-none mb-3">
         <input type="file" id="bookimage" accept="image/*" class="form-control form-control-sm shadow-none mb-3">
         <input type="text" id="author" placeholder="Enter author name" class="form-control form-control-sm shadow-none mb-3">
-        <input type="text" id="genre" placeholder="Enter genre here" class="form-control form-control-sm shadow-none mb-3">
+         <select  id="genre" class="form-control form-control-sm shadow-none mb-3"><option value="">Select genre</option> <option value="fiction">Fiction</option> <option value="romance">Romance</option><option value="Mature">Mature</option> <option value="thriller">Thriller</option>
+        <option value="comedy">Comedy</option> </select>
         <input type="number" id="year" placeholder="Enter publication year here" class="form-control form-control-sm shadow-none mb-3">
-        <input type="text" id="status" placeholder="Enter reading or availability here" class="form-control form-control-sm shadow-none mb-3">
+       <select  id="status" class="form-control form-control-sm shadow-none mb-3"><option value="">Select availability</option> <option value="available">Available</option> <option value="borrowed">Borrowed</option></select>
         <button onclick="addbook()"  class="w-100 btn btn-dark  mt-3 my-3">Add book</button>
         <div id="display"></div>
     </div>
