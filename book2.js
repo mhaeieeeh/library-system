@@ -9,7 +9,7 @@ let saveduser = localStorage.getItem('currentusers')
 let currentuser = saveduser && saveduser !== 'undefined'
     ? JSON.parse(saveduser)
     : null
-console.log('currentusers');
+// console.log('currentusers');
 
 if (currentuser) {
     document.getElementById('welcome').innerHTML = `welcome,${currentuser.firstname}`
@@ -42,7 +42,7 @@ function addbook() {
                     booktitle: booktitle,
                     author: author,
                     genre: genre,
-                    year: year,
+                    year: Number(year),
                     status: status,
                     bookimage: reader.result
                 }
@@ -63,10 +63,11 @@ function addbook() {
 }
 
 
-function displaybook() {
+const displaybook=(books=library)=> {
     document.getElementById('display').innerHTML = ''
-    for (let index = 0; index < library.length; index++) {
-        const element = library[index]
+    for (let index = 0; index < books.length; index++) {
+        const element = books[index]
+        const libraryIndex = library.indexOf(element)
         document.getElementById('display').innerHTML += `
         <div class="card mt-4 w-50 bg-primary mx-auto border-sm row g-3">
             <div class="card-body">
@@ -98,6 +99,18 @@ function displaybook() {
                 onclick="remove(${index})">
                     Delete
                 </button>
+                <select class="form-select mt-2"
+    onchange="editstatus(${libraryIndex}, this.value)">
+
+    <option value="Available" ${element.status === 'Available' ? 'selected' : ''}>
+        Available
+    </option>
+
+    <option value="Borrowed" ${element.status === 'Borrowed' ? 'selected' : ''}>
+        Borrowed
+    </option>
+
+</select>
             </div>
         </div>
         `
@@ -114,6 +127,33 @@ const remove = (i) => {
     }
 }
 
+
+
+
+const filterbook=(genre)=>{
+    // let filteredbook;
+    if (genre==='all'){
+        displaybook(library)
+    }else{
+        displaybook(library.filter(book => book.genre === genre))
+        }
+    }
+
+    function editstatus(i, newstatus) {
+    library[i].status = newstatus
+    localStorage.setItem('books', JSON.stringify(library))
+    displaybook()
+}
+
+function searchbook() {
+    let search = document.getElementById('search').value.toLowerCase()
+    let found = library.filter(book =>
+        book.booktitle.toLowerCase().includes(search) ||
+        book.author.toLowerCase().includes(search)
+    )
+
+    displaybook(found)
+}
 
 window.onload = function () {
     displaybook()
